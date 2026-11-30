@@ -26,7 +26,7 @@ abstract class Controlador
     {
         $usuario = $this->app['usuarioActual'];
         if ($usuario === null) {
-            header('Location: login.php', true, 302);
+            \App\Soporte\redirigir('login.php');
         }
         return $usuario;
     }

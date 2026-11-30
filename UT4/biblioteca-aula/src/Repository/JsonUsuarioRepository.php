@@ -81,41 +81,34 @@ final class JsonUsuarioRepository implements UsuarioRepository
         return null;
     }
 
-    #[Override]
-    public function siguienteId(): int
+    public function crear(string $nombre, string $email, string $passwordHash, string $rol): Usuario
     {
-        $ids = array_column($this->leerFilas(), 'id');
-        return $ids === [] ? 1 : max($ids) + 1;
-    }
+        $filas = $this->leerFilas();
+        $idMaximo = 0;
 
-    #[Override]
-    public function guardar(Usuario $usuario): void
-    {
+        foreach ($filas as $fila) {
+            if ($fila['email'] === $email) {
+                throw new DomainException('Ese correo ya existe');
+            }
+
+            $idMaximo = max($idMaximo, $fila['id']);
+        }
+
         $nueva = [
-            'id' => $usuario->id,
-            'nombre' => $usuario->nombre,
-            'email' => $usuario->correo,
-            'passwordHash' => $usuario->passwordHash,
-            'rol' => $usuario->rol
+            'id' => $idMaximo + 1,
+            'nombre' => $nombre,
+            'email' => $email,
+            'passwordHash' => $passwordHash,
+            'rol' => $rol,
         ];
 
-        if (!$this->filaValida($nueva))
+        if (!$this->filaValida($nueva)) {
             throw new DomainException('Usuario no válido');
+        }
 
-        $filas = $this->leerFilas();
-        $posicion = null;
-        foreach ($filas as $i => $fila) {
-            if ($fila['email'] === $usuario->correo && $fila['id'] !== $usuario->id) {
-                throw new DomainException('Error de registro');
-            }
-            if ($fila['id'] === $usuario->id)
-                $posicion = $i;
-        }
-        if ($posicion === null) {
-            $filas[] = $nueva;
-        } else {
-            $filas[$posicion] = $nueva;
-        }
+        $filas[] = $nueva;
         $this->archivo->escribir($filas);
+
+        return $this->hidratar($nueva);
     }
 }

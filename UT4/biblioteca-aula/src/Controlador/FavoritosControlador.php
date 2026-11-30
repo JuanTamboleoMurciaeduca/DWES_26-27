@@ -23,18 +23,18 @@ final class FavoritosControlador extends Controlador
             exit;
         }
 
-        if ($this->app['catalogo']->buscarPorId($id) === null) {
+        if ($this->app['libros']->buscarPorId($id) === null) {
             http_response_code(404);
             exit;
         }
 
         $favoritos = $_SESSION['favoritos'] ?? [];
-        if (!in_array($id, $favoritos, true)) {
+        $posicion = array_search($id, $favoritos, true);
+        if ($posicion === false) {
             $favoritos[] = $id;
             $_SESSION['flash'] = 'Libro añadido a favoritos';
         } else {
-            $key = array_search($id, $favoritos, true);
-            unset($favoritos[$key]);
+            unset($favoritos[$posicion]);
         }
 
         $_SESSION['favoritos'] = $favoritos;

@@ -13,4 +13,9 @@ final class Usuario
         public readonly string $passwordHash,
         public readonly string $rol,
     ) {}
+
+    public function puedeGestionarLibros(): bool
+    {
+        return in_array($this->rol, ['ROLE_LIBRARIAN', 'ROLE_ADMIN'], true);
+    }
 }

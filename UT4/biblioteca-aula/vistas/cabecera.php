@@ -22,6 +22,7 @@
                     <button>Cerrar sesión</button>
                 </form>
             <?php endif; ?>
+            <a href="libros.php">Creación de libros</a>
         </nav>
     </header>
     <?php if ($aviso !== null): ?>

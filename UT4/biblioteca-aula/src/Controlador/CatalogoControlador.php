@@ -13,11 +13,11 @@ final class CatalogoControlador extends Controlador
         soloMetodos(['GET']);
         $entrada = $_GET['q'] ?? '';
         $q = is_string($entrada) ? trim($entrada) : '';
-        $libros = $this->app['catalogo']->todos();
+        $libros = $this->app['libros']->todos();
         if ($q !== '') {
             $libros = array_filter(
                 $libros,
-                static fn($libro) => stripos($libro->titulo, $q) !== false
+                static fn($libro) => mb_stripos($libro->titulo, $q, 0, 'UTF-8') !== false
             );
         }
         $favoritos = $_SESSION['favoritos'] ?? [];

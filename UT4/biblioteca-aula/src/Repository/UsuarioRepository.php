@@ -10,6 +10,5 @@ interface UsuarioRepository
 {
     public function buscarPorId(int $id): ?Usuario;
     public function buscarPorCorreo(string $email): ?Usuario;
-    public function siguienteId(): int;
-    public function guardar(Usuario $usuario): void;
+    public function crear(string $nombre, string $email, string $passwordHash, string $rol): Usuario;
 }
