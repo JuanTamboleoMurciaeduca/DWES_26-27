@@ -21,6 +21,10 @@
                 <form method="post" action="logout.php">
                     <button>Cerrar sesión</button>
                 </form>
+                <?php $permisos = new \App\Service\AuthorizationService(); ?>
+                <?php if ($permisos->puedeGestionarLibros($usuarioActual)): ?>
+                    <a href="edicion.php">Gestión</a>
+                <?php endif; ?>
             <?php endif; ?>
             <a href="libros.php">Creación de libros</a>
         </nav>
