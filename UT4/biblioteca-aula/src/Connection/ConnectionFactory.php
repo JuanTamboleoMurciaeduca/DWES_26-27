@@ -12,13 +12,20 @@ final class ConnectionFactory
     {
         $dsn = sprintf(
             'pgsql:host=%s;port=%s;dbname=%s',
-            $config['DB_HOST'], $config['DB_PORT'], $config['DB_NAME']
+            $config['DB_HOST'],
+            $config['DB_PORT'],
+            $config['DB_NAME']
         );
 
-        return new PDO($dsn, $config['DB_USER'], $config['DB_PASSWORD'], [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        return new PDO(
+            $dsn,
+            $config['DB_USER'],
+            $config['DB_PASSWORD'],
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false
+            ]
+        );
     }
 }

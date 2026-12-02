@@ -3,7 +3,7 @@
         'name' => 'docencia/biblioteca-aula-ut4',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'bb740cc64157978b97a87f2ecabdfc278a90853e',
+        'reference' => 'dbe12e4f0940d3bc048d9dbb6d5de282e6c15129',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'docencia/biblioteca-aula-ut4' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'bb740cc64157978b97a87f2ecabdfc278a90853e',
+            'reference' => 'dbe12e4f0940d3bc048d9dbb6d5de282e6c15129',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
