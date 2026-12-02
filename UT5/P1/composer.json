@@ -1,0 +1,16 @@
+{
+  "name": "dwes/ut5-inventario",
+  "description": "Inventario de material del centro para DWES",
+  "type": "project",
+  "require": {
+    "php": ">=8.3",
+    "ext-pdo": "*",
+    "ext-pdo_pgsql": "*",
+    "vlucas/phpdotenv": "^5.6"
+  },
+  "autoload": {
+    "psr-4": {
+      "Inventario\\": "src/"
+    }
+  }
+}
