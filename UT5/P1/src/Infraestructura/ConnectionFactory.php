@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Inventario\Infraestructura;
 
-use LogicException;
 use PDO;
 
 final class ConnectionFactory
