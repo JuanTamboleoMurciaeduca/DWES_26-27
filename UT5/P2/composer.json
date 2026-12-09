@@ -1,0 +1,15 @@
+{
+    "name": "aula/archivo-expediciones",
+    "description": "Archivo de Expediciones de Star Wars",
+    "require": {
+        "ext-pdo": "*",
+        "ext-pdo_pgsql": "*",
+        "ext-mbstring": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Archivo\\": "src/"
+        },
+        "files": ["src/Soporte/html.php"]
+    }
+}
