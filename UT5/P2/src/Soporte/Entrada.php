@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Archivo\Soporte;
+
 final class Entrada
 {
     public static function id(mixed $valor): ?int

@@ -1,41 +1,40 @@
 INSERT INTO
-    planetas (id, nombre)
+    planetas (nombre)
 VALUES
-    (1, 'Tatooine'),
-    (2, 'Naboo'),
-    (3, 'Hoth');
+    ('Tatooine'),
+    ('Naboo'),
+    ('Hoth');
 
 INSERT INTO
-    facciones (id, nombre)
+    facciones (nombre)
 VALUES
-    (1, 'Alianza Rebelde '),
-    (2, 'Gremio de Exploración');
+    ('Alianza Rebelde'),
+    ('Gremio de Exploración');
 
 INSERT INTO
-    naves (id, nombre)
+    naves (nombre)
 VALUES
-    (1, 'Halcón Milenario '),
-    (2, 'Ala de reconocimiento '),
-    (3, 'Transbordador Aurek');
+    ('Halcón Milenario'),
+    ('Ala de reconocimiento'),
+    ('Transbordador Aurek');
 
 INSERT INTO
-    personajes (id, nombre)
+    personajes (nombre)
 VALUES
-    (1, 'Leia Organa'),
-    (2, 'Luke Skywalker'),
-    (3, 'Han Solo'),
-    (4, 'R2-D2');
+    ('Leia Organa'),
+    ('Luke Skywalker'),
+    ('Han Solo'),
+    ('R2-D2');
 
 INSERT INTO
-    bases (id, nombre, planeta_id)
+    bases (nombre, planeta_id)
 VALUES
-    (1, 'Mos Eisley', 1),
-    (2, 'Theed', 2),
-    (3, 'Refugio Boreal', 3);
+    ('Mos Eisley', 1),
+    ('Theed', 2),
+    ('Refugio Boreal', 3);
 
 INSERT INTO
     expediciones (
-        id,
         nombre,
         fecha_salida,
         base_id,
@@ -44,7 +43,6 @@ INSERT INTO
     )
 VALUES
     (
-        1,
         'Cartografía de los cañones',
         '2186-04-04',
         1,
@@ -52,14 +50,13 @@ VALUES
         1
     ),
     (
-        2,
         'Inventario de rutas de Theed',
         '2186-04-06',
         2,
         2,
         2
     ),
-    (3, 'Balizas del desierto', '2186-04-07', 1, 2, 2);
+    ('Balizas del desierto', '2186-04-07', 1, 2, 2);
 
 INSERT INTO
     participaciones (expedicion_id, personaje_id, cometido)

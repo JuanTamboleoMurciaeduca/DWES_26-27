@@ -1,12 +1,12 @@
 CREATE TABLE
     IF NOT EXISTS planetas (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL
     );
 
 CREATE TABLE
     IF NOT EXISTS bases (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL,
         planeta_id INTEGER NOT NULL,
         CONSTRAINT fk_planeta FOREIGN KEY (planeta_id) REFERENCES planetas (id)
@@ -14,25 +14,25 @@ CREATE TABLE
 
 CREATE TABLE
     IF NOT EXISTS facciones (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL
     );
 
 CREATE TABLE
     IF NOT EXISTS naves (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL
     );
 
 CREATE TABLE
     IF NOT EXISTS personajes (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL
     );
 
 CREATE TABLE
     IF NOT EXISTS expediciones (
-        id INTEGER PRIMARY KEY CHECK (id > 0),
+        id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY CHECK (id > 0),
         nombre VARCHAR(80) NOT NULL,
         fecha_salida DATE NOT NULL,
         base_id INTEGER NOT NULL,
